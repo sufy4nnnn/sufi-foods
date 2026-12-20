@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Admin</title>
+    <link rel="stylesheet" href="admin.css">
+    <style>
+        .badge {
+            background: rgba(245, 158, 11, 0.16);
+            color: var(--amber-light);
+        }
+
+        .mybadge {
+            display: inline-block;
+            padding: 5px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            white-space: nowrap;
+            background: rgba(52, 211, 153, 0.14);
+            color: var(--green);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="admin">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <a href="./admindashboard.html" class="sidebar-brand">
+                <img src="../pictures/ChatGPT Image Sep 24, 2026, 05_32_59 PM.png" alt="Brand Logo">
+            </a>
+
+            <p class="sidebar-label">Menu</p>
+
+            <nav>
+                <a href="./admindashboard.html" class="active">Dashboard</a>
+                <a href="./adminorder.html">Orders</a>
+                <a href="./admincustomers.html">Customers</a>
+                <a href="./admincustomers.html">Products</a>
+                <a href="./productupload.html">Add Product</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="../forms/login.html" onclick="logout()">Logout</a>
+            </div>
+            <script>
+                function logout() {
+                    localStorage.removeItem('loggedInUser');
+                }
+            </script>
+
+        </aside>
+
+
+        <!-- MAIN -->
+        <main class="admin-main">
+
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome back, here's what's happening in your store</p>
+                </div>
+
+                <div class="topbar-right">
+                    <input type="search" class="search" placeholder="Search..." aria-label="Search">
+
+                    <div class="admin-user">
+                        <span class="avatar">AD</span>
+                        <div>
+                            <strong>Admin</strong>
+                            <small>Store Manager</small>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <section class="stats">
+
+                <article class="stat-card">
+                    <h3>Total Orders</h3>
+                    <p class="stat-number">1,248</p>
+                    <p class="stat-note"><span class="up">+12%</span> from last month</p>
+                </article>
+
+                <article class="stat-card">
+                    <h3>Total Revenue</h3>
+                    <p class="stat-number">Rs. 845,300</p>
+                    <p class="stat-note"><span class="up">+8%</span> from last month</p>
+                </article>
+
+                <article class="stat-card">
+                    <h3>Customers</h3>
+                    <p class="stat-number">532</p>
+                    <p class="stat-note"><span class="up">+24</span> new this week</p>
+                </article>
+
+                <article class="stat-card">
+                    <h3>Products</h3>
+                    <p class="stat-number">48</p>
+                    <p class="stat-note">2 low on stock, 1 out of stock</p>
+                </article>
+
+            </section>
+
+            <section class="panel">
+
+                <div class="panel-head">
+                    <div>
+                        <h2>Latest Orders</h2>
+                        <p>The 4 most recent orders</p>
+                    </div>
+                    <a href="./adminorder.html" class="btn">View All Orders</a>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Items</th>
+                                <th>Date</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-container">
+
+                        </tbody>
+                        <script>
+                            let order = JSON.parse(localStorage.getItem('orders')) || [];
+                            let html = '';
+
+                            for (let a = 0; a < order.length; a++)
+                            {
+                                let itemsText = '';
+
+                                for (let b = 0; b < order[a]['items'].length; b++)
+                                {
+                                    itemsText += order[a]['items'][b]['qty'] + ' x ' + order[a]['items'][b]['name'];
+
+                                    if (b < order[a]['items'].length - 1)
+                                    {
+                                        itemsText += ', ';
+                                    }
+                                }
+
+                                let button;
+
+                                let status;
+                                if(order[a]['status'] == 'Pending')
+                                {
+                                    button = `<div class="actions"><button class="act" onclick="comp('${order[a]['id']}')">Completed</button></div>`;
+                                    status = `<span class="badge">${order[a]['status']}</span>`;
+                                }
+                                 else if ( order[a]['status'] == 'Delivered')
+                                 {
+                                    button = ``;
+                                    status = `<span class="mybadge">${order[a]['status']}</span>`;
+                                 }
+
+                                html += `<tr>
+                                    <td><strong>${order[a]['id']}</strong></td>
+                                    <td>${order[a]['customer']['name']}</td>
+                                    <td>${itemsText}</td>
+                                    <td>${order[a]['date']}</td>
+                                    <td class="price">Rs. ${order[a]['total'].toLocaleString('en-US')}</td>
+                                    <td>${status}</td>
+                                    <td>${button}</td>
+                                </tr>`;
+                            }
+
+                            document.getElementById('users-container').innerHTML = html;
+
+
+                             
+                            function comp(id){
+
+                            let order = JSON.parse(localStorage.getItem('orders')) || [];
+                            for(a = 0; a < order.length; a++)
+                            {
+                                if(order[a]['id'] === id)
+                                {
+                                    order[a]['status'] = 'Delivered';
+
+                                    localStorage.setItem('orders', JSON.stringify(order));
+
+                                    alert('im on right index to update the status')
+                                }
+                            }
+
+                            }
+                        </script>
+                    </table>
+                </div>
+
+            </section>
+
+            <!-- <section class="panel">
+
+                <div class="panel-head">
+                    <div>
+                        <h2>Stock Alerts</h2>
+                        <p>Items that are running low or out of stock</p>
+                    </div>
+                    <a href="admin-products.html" class="btn">Manage Products</a>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="cell-user">
+                                        <span class="avatar square">ZB</span>
+                                        <div><strong>Zinger Burger</strong><small>Spicy</small></div>
+                                    </div>
+                                </td>
+                                <td>Burger</td>
+                                <td class="price">Rs. 650</td>
+                                <td>8</td>
+                                <td><span class="badge low">Low Stock</span></td>
+                                <td>
+                                    <div class="actions"><button class="act">Edit</button><button
+                                            class="act danger">Delete</button></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="cell-user">
+                                        <span class="avatar square">FR</span>
+                                        <div><strong>Fries</strong><small>Sides</small></div>
+                                    </div>
+                                </td>
+                                <td>Sides</td>
+                                <td class="price">Rs. 300</td>
+                                <td>9</td>
+                                <td><span class="badge low">Low Stock</span></td>
+                                <td>
+                                    <div class="actions"><button class="act">Edit</button><button
+                                            class="act danger">Delete</button></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="cell-user">
+                                        <span class="avatar square">CB</span>
+                                        <div><strong>Chocolate Brownie</strong><small>Dessert</small></div>
+                                    </div>
+                                </td>
+                                <td>Dessert</td>
+                                <td class="price">Rs. 350</td>
+                                <td>0</td>
+                                <td><span class="badge out">Out of Stock</span></td>
+                                <td>
+                                    <div class="actions"><button class="act">Edit</button><button
+                                            class="act danger">Delete</button></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section> -->
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

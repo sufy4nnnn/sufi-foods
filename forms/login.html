@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+    <main class="auth-page">
+        <section class="auth-card">
+
+            <a href="../index.html" class="back-link">&larr; Back to Home</a>
+
+            <div class="auth-head">
+                <h1>Welcome Back</h1>
+                <p>Login to your account to continue</p>
+            </div>
+
+            <form action="#" method="post" onsubmit="login(event)">
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+                </div>
+
+                <div class="form-options">
+                    <label class="check">
+                        <input type="checkbox" name="remember">
+                        Remember me
+                    </label>
+                    <a href="./forgotpass.html">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="auth-btn">Login</button>
+
+            </form>
+
+            <p class="auth-switch">
+                Don't have an account? <a href="signup.html">Sign Up</a>
+            </p>
+
+        </section>
+    </main>
+
+<script>
+    myfunc();
+     function myfunc()
+        {
+            let user = JSON.parse(localStorage.getItem('loggedInUser')) || [];
+            if(user['fname'] != null)
+            {
+               window.location.href = '../index.html';
+            }else
+            {
+                
+            }
+        }
+
+function login(event) {
+    event.preventDefault();
+
+    let email = document.getElementById('email').value.trim();
+    let password = document.getElementById('password').value;
+
+    let data = JSON.parse(localStorage.getItem('data')) || [];
+
+    if (email === '' || password === '') {
+        alert('Please fill all fields');
+        return;
+    }
+
+    let user = data.find(function(item) {
+        return item.email === email &&
+               item.password === password;
+    });
+
+    if (user) {
+        localStorage.setItem(
+            'loggedInUser',
+            JSON.stringify(user)
+        );
+
+        alert('Login Successful!');
+
+        window.location.href = '../index.html';
+    } else {
+        alert('Invalid Email or Password');
+    }
+}
+
+  
+</script>
+    
+</body>
+</html>

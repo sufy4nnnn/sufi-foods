@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+        integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+    <title>Customers | Admin</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+    <div class="admin">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <a href="./admindashboard.html" class="sidebar-brand">
+                <img src="../pictures/ChatGPT Image Sep 24, 2026, 05_32_59 PM.png" alt="Brand Logo">
+            </a>
+
+            <p class="sidebar-label">Menu</p>
+
+            <nav>
+                <a href="./admindashboard.html">Dashboard</a>
+                <a href="./adminorder.html">Orders</a>
+                <a href="./admincustomers.html" class="active">Customers</a>
+                <a href="./adminproducts.html">Products</a>
+                <a href="./productupload.html">Add Product</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="../forms/login.html" onclick="logout()">Logout</a>
+            </div>
+            <script>
+                function logout() {
+                    localStorage.removeItem('loggedInUser');
+                }
+            </script>
+        </aside>
+
+
+        <!-- MAIN -->
+        <main class="admin-main">
+
+            <header class="topbar">
+                <div>
+                    <h1>Customers</h1>
+                    <p>Everyone who has signed up on your website</p>
+                </div>
+
+                <div class="topbar-right">
+                    <input type="search" class="search" placeholder="Search customers..." aria-label="Search">
+
+                    <div class="admin-user">
+                        <span class="avatar">AD</span>
+                        <div>
+                            <strong>Admin</strong>
+                            <small>Store Manager</small>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <section class="panel">
+
+                <div class="panel-head">
+                    <div>
+                        <h2>All Customers</h2>
+                        <p>6 customers shown</p>
+                    </div>
+
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>First Name</th>
+                                <th>Last Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Password</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-container">
+
+                        </tbody>
+                        <script>
+                            let users = JSON.parse(localStorage.getItem('data')) || [];
+                            let mypersonalhtml = '';
+
+                            for (let a = 0; a < users.length; a++) {
+                                mypersonalhtml += `<tr class="customers-row">
+                                <td class="td-fname">${users[a]['fname']}</td>
+                                <td class="td-lname">${users[a]['lname']}</td>
+                                <td class="td-email">${users[a]['email']}</td>
+                                <td class="td-phone">${users[a]['phone']}</td>
+                                <td class="td-password">${users[a]['password']}</td>
+                                <td class="td-phone"><i class="fa fa-pen"></i></td>
+                                <td class="td-phone"><i class="fa fa-trash"></i></td>
+                            </tr>`;
+                            }
+
+                            document.getElementById('users-container').innerHTML = mypersonalhtml;
+                        </script>
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    </script>
+</body>
+
+</html>

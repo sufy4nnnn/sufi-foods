@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Complete</title>
+    <link rel="stylesheet" href="./forms/auth.css">
+    <link rel="stylesheet" href="./files/checkout.css">
+</head>
+<body>
+
+    <main class="complete-page">
+        <section class="checkout-card complete-card" id="complete-card">
+        </section>
+    </main>
+
+    <script>
+        let order = null;
+        try {
+            order = JSON.parse(localStorage.getItem('lastOrder'));
+        } catch (err) {
+            order = null;
+        }
+
+        function esc(text) {
+            return String(text)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function money(n) {
+            return 'Rs. ' + Number(n).toLocaleString('en-US');
+        }
+
+        let html = '';
+
+        if (!order)
+        {
+            html = `<div class="complete-empty">
+                <h1>No recent order found</h1>
+                <p class="complete-lead">Looks like you haven't placed an order yet.</p>
+                <a href="index.html" class="auth-btn">Go to Shop</a>
+            </div>`;
+        }
+        else
+        {
+            let itemsHtml = '';
+
+            for (let a = 0; a < order.items.length; a++)
+            {
+                let item = order.items[a];
+                itemsHtml += `<div class="summary-item">
+                    <div class="summary-item-name">${esc(item.name)}<small>Qty: ${item.qty}</small></div>
+                    <div class="summary-item-price">${money(item.price * item.qty)}</div>
+                </div>`;
+            }
+
+            let c = order.customer;
+            let cityLine = esc(c.city) + (c.postal ? ', ' + esc(c.postal) : '');
+            let notesLine = c.notes ? `<p><strong>Notes:</strong> ${esc(c.notes)}</p>` : '';
+
+            html = `<div class="complete-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+
+                <h1>Order Placed!</h1>
+                <p class="complete-lead">Thank you, ${esc(c.name)}. Your order has been received and we'll contact you on your phone number to confirm it.</p>
+
+                <div class="complete-info">
+                    <div class="complete-info-item"><span>Order ID</span><strong>${esc(order.id)}</strong></div>
+                    <div class="complete-info-item"><span>Date</span><strong>${esc(order.date)}</strong></div>
+                    <div class="complete-info-item"><span>Payment</span><strong>${esc(order.payment)}</strong></div>
+                    <div class="complete-info-item"><span>Total</span><strong>${money(order.total)}</strong></div>
+                </div>
+
+                <div class="complete-section">
+                    <h2>Order Details</h2>
+                    <div class="summary-items">${itemsHtml}</div>
+                    <div class="summary-totals">
+                        <div class="summary-row"><span>Subtotal</span><span>${money(order.subtotal)}</span></div>
+                        <div class="summary-row"><span>Delivery Fee</span><span>${money(order.deliveryFee)}</span></div>
+                        <div class="summary-row summary-total"><span>Total</span><span>${money(order.total)}</span></div>
+                    </div>
+                </div>
+
+                <div class="complete-section complete-address">
+                    <h2>Delivery Address</h2>
+                    <p><strong>${esc(c.name)}</strong></p>
+                    <p>${esc(c.phone)} &middot; ${esc(c.email)}</p>
+                    <p>${esc(c.address)}</p>
+                    <p>${cityLine}</p>
+                    ${notesLine}
+                </div>
+
+                <div class="btn-row complete-actions">
+                    <a href="my-account.html" class="auth-btn secondary">My Account</a>
+                    <a href="index.html" class="auth-btn">Continue Shopping</a>
+                </div>`;
+        }
+
+        document.getElementById('complete-card').innerHTML = html;
+    </script>
+
+</body>
+</html>

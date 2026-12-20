@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders | Admin</title>
+    <link rel="stylesheet" href="admin.css">
+    
+<style>
+    .badge{
+        background: rgba(245, 158, 11, 0.16);
+        color: var(--amber-light);
+    }
+    .mybadge{
+        display: inline-block;
+        padding: 5px 13px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: bold;
+        white-space: nowrap;
+        background: rgba(52, 211, 153, 0.14);
+         color: var(--green);
+    } 
+</style>
+</head>
+<body>
+
+<div class="admin">
+
+    <!-- SIDEBAR -->
+   <aside class="sidebar">
+
+         <a href="./admindashboard.html" class="sidebar-brand">
+                <img src="../pictures/ChatGPT Image Sep 24, 2026, 05_32_59 PM.png" alt="Brand Logo">
+            </a>
+
+        <p class="sidebar-label">Menu</p>
+
+        <nav>
+            <a href="./admindashboard.html">Dashboard</a>
+            <a href="./adminorder.html" class="active">Orders</a>
+            <a href="./admincustomers.html">Customers</a>
+            <a href="./admincustomers.html">Products</a>
+            <a href="./productupload.html">Add Product</a>
+        </nav>
+
+       <div class="sidebar-footer">
+                <a href="../forms/login.html" onclick="logout()">Logout</a>
+            </div>
+<script>
+     function logout()
+        {
+            localStorage.removeItem('loggedInUser');
+        }
+</script>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="admin-main">
+
+        <header class="topbar">
+            <div>
+                <h1>Orders</h1>
+                <p>All orders placed by your customers</p>
+            </div>
+
+            <div class="topbar-right">
+                <input type="search" class="search" placeholder="Search orders..." aria-label="Search">
+
+                <div class="admin-user">
+                    <span class="avatar">AD</span>
+                    <div>
+                        <strong>Admin</strong>
+                        <small>Store Manager</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="panel">
+
+            <div class="panel-head">
+                <div>
+                    <h2>All Orders</h2>
+                    <p>8 orders shown</p>
+                </div>
+
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Items</th>
+                            <th>Date</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-container">
+                       
+                    </tbody>
+                    <script>
+                          let order = JSON.parse(localStorage.getItem('orders')) || [];
+                            let html = '';
+
+                            for (let a = 0; a < order.length; a++)
+                            {
+                                let itemsText = '';
+
+                                for (let b = 0; b < order[a]['items'].length; b++)
+                                {
+                                    itemsText += order[a]['items'][b]['qty'] + ' x ' + order[a]['items'][b]['name'];
+
+                                    if (b < order[a]['items'].length - 1)
+                                    {
+                                        itemsText += ', ';
+                                    }
+                                }
+
+                                let button;
+
+                                let status;
+                                if(order[a]['status'] == 'Pending')
+                                {
+                                    button = `<div class="actions"><button class="act" onclick="comp('${order[a]['id']}')">Completed</button></div>`;
+                                    status = `<span class="badge">${order[a]['status']}</span>`;
+                                }
+                                 else if ( order[a]['status'] == 'Delivered')
+                                 {
+                                    button = ``;
+                                    status = `<span class="mybadge">${order[a]['status']}</span>`;
+                                 }
+
+                                html += `<tr>
+                                    <td><strong>${order[a]['id']}</strong></td>
+                                    <td>${order[a]['customer']['name']}</td>
+                                    <td>${itemsText}</td>
+                                    <td>${order[a]['date']}</td>
+                                    <td class="price">Rs. ${order[a]['total'].toLocaleString('en-US')}</td>
+                                    <td>${status}</td>
+                                    <td>${button}</td>
+                                </tr>`;
+                            }
+
+                            document.getElementById('users-container').innerHTML = html;
+
+
+                             
+                            function comp(id){
+
+                            let order = JSON.parse(localStorage.getItem('orders')) || [];
+                            for(a = 0; a < order.length; a++)
+                            {
+                                if(order[a]['id'] === id)
+                                {
+                                    order[a]['status'] = 'Delivered';
+
+                                    localStorage.setItem('orders', JSON.stringify(order));
+
+                                    alert('im on right index to update the status')
+                                }
+                            }
+
+                            }
+                        </script>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

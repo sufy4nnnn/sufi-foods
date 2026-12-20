@@ -1,0 +1,355 @@
+/* =========================================================
+   AUTH + FORM PAGES  (login, signup, product upload)
+   Colours yahan se badlo, style.css wale tokens jaise hi hain
+========================================================= */
+
+:root {
+    --amber: #F59E0B;
+    --amber-light: #FBBF24;
+    --amber-dark: #D97706;
+
+    --bg-deep: #0A0F1C;
+    --bg-mid: #111A2E;
+    --bg-warm: #1C1510;
+
+    --surface: #172033;
+    --surface-2: #1E2A42;
+
+    --text: #F3F4F6;
+    --muted: #C9D0DC;
+    --hint: #8B94A5;
+
+    --border: rgba(245, 158, 11, 0.22);
+    --glow: rgba(245, 158, 11, 0.22);
+
+    --btn-gradient: linear-gradient(135deg, var(--amber-light), var(--amber) 55%, var(--amber-dark));
+
+    color-scheme: dark;
+}
+
+
+/* =========================
+   RESET + BASE
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    color: var(--text);
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+
+    background:
+        radial-gradient(circle at 12% 8%, rgba(245, 158, 11, 0.13), transparent 40%),
+        radial-gradient(circle at 88% 55%, rgba(245, 158, 11, 0.08), transparent 45%),
+        linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-mid) 50%, var(--bg-warm) 100%);
+    background-attachment: fixed;
+}
+
+:focus-visible {
+    outline: 3px solid var(--amber-light);
+    outline-offset: 3px;
+}
+
+a {
+    color: var(--amber);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--amber-light);
+}
+
+
+/* =========================
+   PAGE + CARD
+========================= */
+
+.auth-page {
+    min-height: 100vh;
+    padding: 40px 5%;
+
+    display: grid;
+    place-items: center;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 42px 36px;
+
+    background: linear-gradient(160deg, var(--surface-2), var(--surface));
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--amber);
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 40px rgba(245, 158, 11, 0.06);
+}
+
+.auth-card.wide {
+    max-width: 820px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 22px;
+
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.back-link:hover {
+    color: var(--amber);
+}
+
+.auth-head {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.auth-head h1 {
+    margin-bottom: 8px;
+    color: var(--amber);
+    font-size: 34px;
+    line-height: 1.2;
+}
+
+.auth-head p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+
+/* =========================
+   FORM FIELDS
+========================= */
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-group {
+    flex: 1;
+    min-width: 0;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 14px;
+
+    background-color: var(--bg-mid);
+    color: var(--text);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 15px;
+
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--hint);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--amber);
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+}
+
+.form-group textarea {
+    height: 130px;
+    resize: vertical;
+}
+
+.form-group select option {
+    background-color: var(--bg-mid);
+    color: var(--text);
+}
+
+.form-hint {
+    display: block;
+    margin-top: 6px;
+    color: var(--hint);
+    font-size: 13px;
+}
+
+/* browser autofill dark theme mein safed na ho */
+.form-group input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px var(--bg-mid) inset;
+    -webkit-text-fill-color: var(--text);
+    caret-color: var(--text);
+}
+
+/* file upload */
+.form-group input[type="file"] {
+    padding: 10px;
+    cursor: pointer;
+}
+
+.form-group input[type="file"]::file-selector-button {
+    margin-right: 14px;
+    padding: 9px 18px;
+
+    background: var(--btn-gradient);
+    color: #111827;
+    border: none;
+    border-radius: 8px;
+
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+/* =========================
+   CHECKBOX + OPTIONS ROW
+========================= */
+
+.form-options {
+    margin-bottom: 24px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    font-size: 14px;
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.check input {
+    flex-shrink: 0;
+    width: 17px;
+    height: 17px;
+    accent-color: var(--amber);
+}
+
+.check-block {
+    margin-bottom: 24px;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.auth-btn {
+    width: 100%;
+    padding: 14px 24px;
+
+    background: var(--btn-gradient);
+    color: #111827;
+    border: none;
+    border-radius: 12px;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(245, 158, 11, 0.3);
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.auth-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(245, 158, 11, 0.4);
+}
+
+.auth-btn.secondary {
+    background: transparent;
+    color: var(--amber);
+    border: 2px solid var(--amber);
+    box-shadow: none;
+}
+
+.auth-btn.secondary:hover {
+    background: var(--amber);
+    color: #111827;
+}
+
+.btn-row {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-row .auth-btn {
+    flex: 1;
+}
+
+.auth-switch {
+    margin-top: 26px;
+    color: var(--muted);
+    font-size: 15px;
+    text-align: center;
+}
+
+.auth-switch a {
+    font-weight: bold;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+
+    .auth-card {
+        padding: 32px 22px;
+    }
+
+    .auth-head h1 {
+        font-size: 28px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .btn-row {
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}

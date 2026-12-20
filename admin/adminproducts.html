@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | Admin</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+    <div class="admin">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <a href="./admindashboard.html" class="sidebar-brand">
+                <img src="../pictures/ChatGPT Image Sep 24, 2026, 05_32_59 PM.png" alt="Brand Logo">
+            </a>
+
+            <p class="sidebar-label">Menu</p>
+
+            <nav>
+                <a href="./admindashboard.html">Dashboard</a>
+                <a href="./adminorder.html">Orders</a>
+                <a href="./admincustomers.html">Customers</a>
+                <a href="./adminproducts.html" class="active">Products</a>
+                <a href="./productupload.html">Add Product</a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="../forms/login.html" onclick="logout()">Logout</a>
+            </div>
+<script>
+     function logout()
+        {
+            localStorage.removeItem('loggedInUser');
+        }
+</script>
+
+        </aside>
+
+
+        <!-- MAIN -->
+        <main class="admin-main">
+
+            <header class="topbar">
+                <div>
+                    <h1>Products</h1>
+                    <p>All items currently listed on your menu</p>
+                </div>
+
+                <div class="topbar-right">
+                    <input type="search" class="search" placeholder="Search products..." aria-label="Search">
+
+                    <div class="admin-user">
+                        <span class="avatar">AD</span>
+                        <div>
+                            <strong>Admin</strong>
+                            <small>Store Manager</small>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <section class="panel">
+
+                <div class="panel-head">
+                    <div>
+                        <h2>Product Listing</h2>
+                        <p>8 products shown</p>
+                    </div>
+                    <a href="./productupload.html" class="btn">+ Add Product</a>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>title</th>
+                                <th>Price</th>
+                                <th>discrption</th>
+                                <th>Category</th>
+                                <th>discount</th>
+                                <th>Stock</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsContainer">
+                           
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+ <script>
+                                let products = JSON.parse(localStorage.getItem('products')) || [];
+                                let pro = '';
+
+                                for (a = 0; a < products.length; a++) {
+                                     pro += `<tr>
+                                        <td>${products[a]['title']}</td>
+                                        <td class="price">${products[a]['price']}</td>
+                                        <td>${products[a]['description']}</td>
+                                     
+                                     
+                                     <td>${products[a]['category']}</td>
+                                     
+                                      <td>${products[a]['discount']}</td>
+                                        
+                                        <td><span class="badge instock">In Stock</span></td>
+                                         <td><div class="actions"><button class="act">Edit</button><button class="act danger" onclick="del(${[a]},'${products[a]['title']}')">Delete</button></div></td>
+                                    </tr>`;
+                                }
+
+                                document.getElementById('productsContainer').innerHTML = pro;
+                            
+
+                                function del(id){
+                                let product = JSON.parse(localStorage.getItem('products')) || [];
+                                for(a = 0; a < product.length; a++)
+                                {
+                                    if(a === id)
+                                        {
+                                            product.splice(id)
+                                            localStorage.setItem('products', JSON.stringify(product));
+                                            alert('Product Deleted sucessfully');
+                                        }
+                                }
+
+                            }
+                            </script>
+</body>
+
+</html>

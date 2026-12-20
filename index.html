@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="files/style.css">
+
+    <link rel="stylesheet" href="files/style2.css">
+
+    <link rel="stylesheet" href="files/style3.css">
+    <link rel="stylesheet" href="files/cart.css">
+    <title>Sufi's Fast Food Restaurant</title>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav>
+
+            <div class="main-nav">
+
+                <img class="logo"
+                    src="pictures/ChatGPT Image Sep 24, 2026, 05_32_59 PM.png"
+                    alt="Sufi's Fast Food Logo">
+
+                <h2 class="h2-nav">Sufi's Fast Food</h2>
+
+            </div>
+
+            <ul>
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#" data-cart-open>Cart</a></li>
+                <li><a href="forms/login.html" id="user-login-btn">Login</a></li>
+                <li><a href="forms/signup.html" class="nav-btn" id="signup-btn" onclick="logout()">Sign Up</a></li>
+                <li id="product-btn"><a href="admin/productupload.html">Upload Product</a></li>
+            </ul>
+
+        </nav>
+    </header>
+    <script>
+        myfunc();
+        function logout()
+        {
+            localStorage.removeItem('loggedInUser');
+        }
+         function myfunc()
+        {
+            let user = JSON.parse(localStorage.getItem('loggedInUser')) || [];
+            if(user['fname'] != null)
+            {
+                document.getElementById('user-login-btn').innerHTML = user['fname'];
+                document.getElementById('user-login-btn').style.color = '#FBBF24';
+                document.getElementById('signup-btn').innerHTML = 'Logout';
+                document.getElementById('product-btn').style.display = 'block';
+            }else
+            {
+                document.getElementById('product-btn').style.display = 'none';
+            }
+        }
+    </script>
+    <!-- NAVBAR END -->
+
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+
+        <div class="hero-section">
+
+            <div class="hero-image">
+                <img src="pictures/restaurant.jpg"
+                    alt="Restaurant picture">
+            </div>
+
+            <div class="hero-text">
+
+                <h1>sufi's fast food</h1>
+
+                <h3>"Taste You'll Never Forget"</h3>
+
+                <p>
+                    Welcome to our restaurant, where great food and a warm
+                    atmosphere come together. We prepare every dish with fresh,
+                    quality ingredients and plenty of care to bring you delicious
+                    flavors in every bite. From tasty starters and juicy burgers
+                    to flavorful pizzas, pasta, and refreshing drinks, our menu
+                    has something for everyone.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#menu" class="btn1">Order Now</a>
+                    <a href="#menu" class="btn2">View Menu</a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+    <!-- HERO SECTION END -->
+
+
+
+    <!-- SPECIAL OFFERS BANNER -->
+<section class="banner">
+    <img src="pictures/banner.png"
+         alt="Special Offers">
+</section>
+ <!-- SPECIAL OFFERS BANNER END-->
+
+
+
+<!-- ABOUT US -->
+<section class="about" id="about">
+
+    <div class="about-image">
+        <img src="pictures/about-food.png" alt="Sufi's Fast Food">
+    </div>
+
+    <div class="about-text">
+
+        <h1>About Us</h1>
+
+        <h2>Fresh Food, Great Taste</h2>
+
+        <p>
+            Welcome to Sufi's Fast Food! We serve fresh and delicious food
+            made with quality ingredients and care.
+        </p>
+
+        <p>
+            From tasty pizzas and juicy burgers to flavorful pasta and
+            crispy chicken, we have something for everyone.
+        </p>
+
+        <button class="about-btn">Learn More</button>
+
+    </div>
+
+</section>
+<!-- ABOUT US END-->
+
+
+
+    <!-- CATEGORIES -->
+    <section class="menu" id="menu">
+
+        <div class="menu-text">
+            <h1>Our Menu</h1>
+            <h3>Choose Your Favorite</h3>
+            <p>Fresh food, great taste and delicious choices.</p>
+        </div>
+
+    </section>
+    <!-- CATEGORIES END-->
+
+
+    <!-- CATEGORY CARDS -->
+    <section class="cards">
+
+        <div class="category-card">
+            <img src="food pictures/normal pizza.jpg" alt="Pizza">
+            <h1>Pizza</h1>
+        </div>
+
+        <div class="category-card">
+            <img src="food pictures/burger.jpg" alt="Burger">
+            <h1>Burger</h1>
+        </div>
+
+        <div class="category-card">
+            <img src="food pictures/pasta.jpg" alt="Pasta">
+            <h1>Pasta</h1>
+        </div>
+
+        <div class="category-card">
+            <img src="food pictures/g c.jpg" alt="Chicken">
+            <h1>Chicken</h1>
+        </div>
+
+    </section>
+ <!-- CATEGORY CARDS END-->
+
+
+
+<!-- PRODUCTS / MENU ITEMS -->
+<section class="products">
+
+    <h2>Our Menu</h2>
+
+    <div class="product-container" id="productsContainer">
+
+    </div>
+    </section>
+    <script>
+
+    let products = JSON.parse(localStorage.getItem('products')) || [];
+    let pro = '';
+
+for(a= 0; a < products.length; a++)
+{
+    pro += `<div class="product-card">
+        <img src="uploads/newpizza.jpg"'/>
+        <h1>${products[a]['title']}</h1>
+        <h2>${products[a]['description']}</h2>
+        <h3>${products[a]['price']}</h3>
+        <button class="pizza-btn">Order Now</button>
+        </div>`;
+}
+
+document.getElementById('productsContainer').innerHTML = pro;
+    </script>
+
+<!-- POPULAR ITEMS -->
+<section class="popular" id="popular">
+
+    <div class="popular-text">
+        <h1>Popular Items</h1>
+        <h3>Our Customers' Favorites</h3>
+        <p>
+            Discover the dishes our customers love the most.
+            Fresh, delicious and made with care.
+        </p>
+    </div>
+
+    <div class="popular-container">
+
+        <!-- CARD 1 -->
+        <div class="popular-card">
+            <div class="popular-image">
+                <img src="food pictures/loaded pizza.jpg" alt="Special Pizza">
+                <span>⭐ Popular</span>
+            </div>
+
+            <div class="popular-content">
+                <h2>Special Pizza</h2>
+                <p>Loaded with cheese, chicken and fresh toppings.</p>
+                <div class="popular-bottom">
+                    <h3>$11.99</h3>
+                    <button>Order Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="popular-card">
+            <div class="popular-image">
+                <img src="food pictures/crispy chicken burger.jpg" alt="Zinger Burger">
+                <span>🔥 Best Seller</span>
+            </div>
+
+            <div class="popular-content">
+                <h2>Sufi's Zinger</h2>
+                <p>Crispy chicken, cheese and our special sauce.</p>
+                <div class="popular-bottom">
+                    <h3>$8.99</h3>
+                    <button>Order Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="popular-card">
+            <div class="popular-image">
+                <img src="food pictures/saucy crispy wings.jpg" alt="Chicken Wings">
+                <span>⭐ Popular</span>
+            </div>
+
+            <div class="popular-content">
+                <h2>Chicken Wings</h2>
+                <p>Crispy, spicy and full of delicious flavor.</p>
+                <div class="popular-bottom">
+                    <h3>$7.99</h3>
+                    <button>Order Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CARD 4 -->
+        <div class="popular-card">
+            <div class="popular-image">
+                <img src="food pictures/creamy white-sauce pasta.jpg" alt="Chicken Alfredo Pasta">
+                <span>🔥 Favorite</span>
+            </div>
+
+            <div class="popular-content">
+                <h2>Chicken Alfredo</h2>
+                <p>Creamy white sauce pasta with tender chicken.</p>
+                <div class="popular-bottom">
+                    <h3>$9.99</h3>
+                    <button>Order Now</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+<!-- POPULAR ITEMS END-->
+
+
+
+    <!-- REVIEWS -->
+    <section class="reviews" id="reviews">
+
+        <div class="reviews-text">
+
+            <h1>Reviews</h1>
+
+            <h3>What Our Customers Say</h3>
+
+            <p>
+                Discover what our satisfied customers have to say about
+                their dining experience with us.
+            </p>
+
+        </div>
+
+
+        <div class="revv">
+
+            <div class="review-card">
+                <h3>⭐⭐⭐⭐⭐</h3>
+                <h4>Ahmed Khan</h4>
+                <p>
+                    Food was really delicious and fresh. The service was
+                    quick and the atmosphere was very comfortable.
+                </p>
+            </div>
+
+
+            <div class="review-card">
+                <h3>⭐⭐⭐⭐⭐</h3>
+                <h4>Ali Hassan</h4>
+                <p>
+                    The food is always fresh and the staff is incredibly
+                    friendly.
+                </p>
+            </div>
+
+
+            <div class="review-card">
+                <h3>⭐⭐⭐⭐⭐</h3>
+                <h4>Sara Ahmed</h4>
+                <p>
+                    I had a wonderful dining experience. The food was
+                    flavorful and delicious.
+                </p>
+            </div>
+
+
+            <div class="review-card">
+                <h3>⭐⭐⭐⭐⭐</h3>
+                <h4>Ayesha Khan</h4>
+                <p>
+                    I love this restaurant! The food is always fresh and
+                    delicious.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+<!-- REVIEWS END-->
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+
+        <div class="contact-text">
+
+            <h1>Contact Us</h1>
+
+            <p>
+                Have any questions or feedback?
+                We'd love to hear from you!
+            </p>
+
+        </div>
+
+
+        <div class="contact-form">
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label>Your Name *</label>
+                    <input type="text" placeholder="Your Name">
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address *</label>
+                    <input type="email" placeholder="your@email.com">
+                </div>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="text" placeholder="+92 300 1234567">
+                </div>
+
+                <div class="form-group">
+                    <label>Subject *</label>
+
+                    <select>
+                        <option>General Inquiry</option>
+                        <option>Order</option>
+                        <option>Feedback</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group message-group">
+
+                <label>Message *</label>
+
+                <textarea placeholder="Write your message here..."></textarea>
+
+            </div>
+
+
+            <button class="send-btn">
+                ➤ &nbsp; Send Message
+            </button>
+
+        </div>
+
+    </section>
+<!-- CONTACT END-->
+
+
+
+    <!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-box">
+            <h2>Sufi's <span>Fast Food</span></h2>
+            <p>
+                Delicious food, fresh ingredients, and a warm atmosphere.
+                We are here to make every meal special.
+            </p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Quick Links</h3>
+
+            <a href="#hero">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#popular">Popular Items</a>
+            <a href="#gallery">Food Gallery</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#contact">Contact</a>
+            <a href="forms/login.html">Login</a>
+        </div>
+
+        <div class="footer-box">
+            <h3>Opening Hours</h3>
+
+            <p>Monday - Friday</p>
+            <p>10:00 AM - 11:00 PM</p>
+
+            <p>Saturday - Sunday</p>
+            <p>11:00 AM - 12:00 AM</p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Contact Us</h3>
+
+            <p>📍 Karachi, Pakistan</p>
+            <p>📞 +92 300 1234567</p>
+            <p>✉ info@sufisfastfood.com</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Sufi's Fast Food. All Rights Reserved.</p>
+    </div>
+
+</footer>
+    <!-- FOOTER END-->
+
+    <script src="./cart.js"></script>
+
+</body>
+</html>
